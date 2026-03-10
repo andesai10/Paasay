@@ -1,0 +1,701 @@
+:root {
+  --bg: #BAD3C0;
+  --card: #ffffff;
+  --accent: #0ea5a4;
+  --text: #ffffff;
+  --muted: #cbd5e1;
+  --radius: 14px;
+  font-family: "Inter", sans-serif;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+  background: var(--bg);
+  color: var(--text);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+.site-header {
+  display: flex;
+  background: #075929;        /* translucent */
+  position: sticky;
+  top: 0px;
+  align-items: center;
+  width: 100%;
+  z-index: 100;
+  backdrop-filter: blur(10px);             /* glass effect */
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgb(0, 0, 0);
+  padding: 80px 10px;
+  height: 100px; /
+}
+
+.header-inner {
+  max-width: 1300px;
+  margin: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 85px;
+}
+
+/* LOGO */
+.logo {/* Vertically centers logo image and text */
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.logo:hover {
+  transform: scale(1.05);
+}
+
+.logo img {
+  height: 90px; /* Example size */
+  width: auto;
+}
+
+.logo-text {
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: 1px;
+  font-size: 1.8rem;
+  margin-left: 10px;
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+/* NAVIGATION */
+nav {
+  display: flex;
+  align-items: center;
+  margin-left: 500px;
+}
+.nav-container {
+    display: flex;
+    /* Pushes the logo to the left and the nav to the right */
+    justify-content: space-between;
+    top: 0px;
+    /* Vertically centers all children (logo and nav) */
+    align-items: center;
+    max-width: 1200px; /* Optional: Sets a max width for content */
+    margin: 0 auto; /* Centers the container if a max-width is set */
+    height: 100%; /* Important: ensures container spans the full height of the header */
+}
+.nav-list {
+  display: flex;
+  gap: 25px;
+  list-style: none;
+  display: flex;
+  gap: 42px;
+  margin: 0;
+  padding: 0;
+
+}
+.nav-list a, .drop-btn {
+    color: white; /* Light text color */
+    text-decoration: none;
+    font-size: 1.1rem; /* Adjust font size */
+    font-weight: 500;
+    padding: 5px 0; /* Add vertical padding for better click area */
+    display: block; /* Makes padding effective */
+    cursor: pointer;
+}
+.nav-list a {
+  text-decoration: none;
+  color: #ffffff;
+  font-size: 20px;
+  font-weight: 600;
+  position: relative;
+  padding: 8px 10px;
+  transition: color 0.25s ease, transform 0.25s ease;
+}
+
+/* Underline hover animation */
+.nav-list a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  height: 2px;
+  width: 0;
+  background: #0ea5a4;
+  transition: width 0.3s ease;
+}
+
+.nav-list a:hover {
+  color: #0ea5a4;
+  transform: translateY(-2px);
+}
+
+.nav-list a:hover::after {
+  width: 100%;
+}
+
+/* ---------------------------------------------------------
+   DROPDOWN
+----------------------------------------------------------*/
+.dropdown {
+  position: relative;
+}
+
+.drop-btn {
+  cursor: pointer;
+  font-size: 20px;
+  font-weight: 600;
+  padding: 8px 10px;
+  color: var(--text);
+}
+
+.dropdown-menu {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  background: #075929;
+  width: 170px;
+  list-style: none;
+  padding: 12px 0;
+  margin: 0;
+  border-radius: 12px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  animation: dropdownFade 0.25s ease forwards;
+}
+
+@keyframes dropdownFade {
+  from { opacity: 0; transform: translateY(-6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.dropdown:hover .dropdown-menu {
+  display: block;
+}
+
+.dropdown-menu li a {
+  display: block;
+  padding: 12px 18px;
+  font-size: 18px;
+  color: #ffffff;
+  transition: background 0.25s ease, padding-left 0.25s ease;
+}
+
+.dropdown-menu li a:hover {
+  background: rgba(255, 255, 255, 0.08);
+  padding-left: 24px;
+  color: #BAD3C0;
+}
+
+/* Improve click area */
+.nav-list li {
+  position: relative;
+}
+.hero {
+  padding: 150px 80px;
+  text-align: left;
+  max-width: 1100px;
+  margin: auto;
+}
+.hero-img {
+    width: 50%; /* Adjust width to make space for text on the left, e.g., 50% */
+    border-radius: 18px;
+    margin-bottom: 20px;
+
+    /* 🎯 Key Change 1: Positioning the image to the right */
+    /* This will pull the image to the right */
+    float: right; 
+    /* Or, if the parent is a flex container and you want it on the right */
+    /* If the parent of .hero-img (e.g., .hero-content or .hero) is display: flex, you could use: */
+    /* margin-left: auto; */ /* This would push it to the right within a flex container */
+
+    /* 🎯 Key Change 2: Make the image slightly transparent */
+     /* Adjust this value (0.0 to 1.0) for desired transparency */
+
+    /* Optional: Add some margin to the left so it doesn't touch the text immediately */
+    margin-left: 100px; 
+}
+.hero h1 {
+  font-size: 3rem;
+  font-weight: 800;
+  margin-bottom: 10px;
+  color: #590737;
+  margin-top: -50px;
+}
+
+.hero p {
+  font-size: 1.5 rem;
+  color: #4b5563;
+  max-width: 700px;
+}
+
+.btn {
+  margin-top: 30px;
+  display: inline-block;
+  padding: 14px 22px;
+  border-radius: 10px;
+  font-weight: 700;
+  background-color: #075929;
+  color: #fff;
+  text-decoration: none;
+
+}
+
+
+/* ===========================================
+   FLOATING PAASAY IMAGE + FOOTSTEPS
+=========================================== */
+
+#paasay-scroll-section {
+  position: relative;
+  height: 800px;    /* bigger so sticky has room to float */
+  margin-top: 2px;
+margin-bottom: 20px;
+}
+
+
+#paasay-wrapper {
+  position: sticky;
+  top: 120px;
+  margin-top: 2px;
+  width: fit-content;
+  margin: auto;
+  z-index: 10;
+}
+
+#paasay-img {
+  width: 1000px;
+  display: block;
+  margin: 15px auto 0 auto;   /* reduced spacing */
+  margin-top: -500px;
+  margin-bottom: -150px;
+
+}
+.follow {
+  font-size: 1.2rem;
+  color: #075929;
+  font-weight: 600;
+  margin-bottom: -10px;
+}
+.footstep {
+  position: absolute;
+  width: 100px;
+  height: 100px;
+  cursor: pointer;
+}
+
+/* Manually position each clickable step */
+.step1 { left: 810px; top: 55px; } /*cafes */
+.step2 { left: 840px; top: 180px; }/*beaches */
+.step3 { left: 800px; top: 320px; }/*temples */
+.step4 { left: 720px; top: 450px; }/*churches */
+.step5 { left: 570px; top: 510px; }
+.step6 { left: 400px; top: 450px; }
+.footstep::after {
+    /* Pull the text from the HTML data attribute */
+    content: attr(data-label); 
+  
+    /* Position and Styling */
+    position: absolute;
+    bottom: 100%; /* Position the label above the footstep */
+    left: 50%; /* Start the label at the center */
+    transform: translateX(-50%); /* Adjust horizontally to truly center it */
+    
+    /* Appearance */
+    background-color: #395238;
+    color: white;
+    padding: 20px 50px;
+    border-radius: 4px;
+    font-size: 0.9rem;
+    white-space: nowrap; /* Prevents the text from wrapping */
+    
+    /* Hidden by default */
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s, visibility 0.3s; /* Smooth transition */
+    
+    /* Ensure it appears above the image/footstep */
+    z-index: 20; 
+}
+.footstep:hover::after {
+    opacity: 1;
+    visibility: visible;
+    /* Optional: You can move it up slightly on hover for effect */
+    bottom: calc(100% + 5px); 
+}
+/* Make invisible clickable area visible for testing */
+/* REMOVE THIS LATER 
+.footstep {
+  background: rgba(177, 35, 35, 0.922);
+  border-radius: 70%;
+}
+  */
+
+
+/* STOP BEFORE FOOTER */
+#stop-point {
+  height: 150px;
+}
+
+/* ===========================================
+    CONTAINER AND TITLE SIZE REDUCTION
+=========================================== */
+.contact-section, .login-section,.auth-container {
+    max-width: 600px; /* Kept at 600px for a compact horizontal look */
+    margin: 80px auto 40px auto; /* Reduced top/bottom external margin */
+    padding: 20px; /* Reduced internal padding from 30px to 20px */
+    background: var(--card, #ffffff);
+    border-radius: var(--radius, 14px);
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    color: #075929;
+}
+
+.contact-title, .login-title, .form-title {
+    font-size: 1.18rem; /* Slightly smaller title */
+    font-weight: 800;
+    margin-bottom: 1px; /* Reduced space below title */
+    color: #075929;
+}
+
+.contact-subtitle, .login-subtext,.form-subtitle {
+    color: #4b5563;
+    font-size: 0.9rem; /* Smaller subtitle text */
+    margin-bottom: -100px; /* Reduced space below subtitle */
+}
+
+/* ===========================================
+    FIELD SPACING AND INPUT SIZE REDUCTION
+=========================================== */
+.contact-form, .login-form ,.signup-form{
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    gap: 4px; /* Tighter spacing between field groups */
+}
+
+.contact-form label, .login-form label,.signup-form label {
+    font-weight: 700;
+    color: #075929;
+    /* Reduced margin separation between label and input */
+    margin-top: 0px; 
+    margin-bottom: 0px; 
+}
+
+.contact-section input,
+.contact-section textarea,
+.login-form input {
+    /* Reduced padding for a shorter input box height */
+    padding: 8px 10px; 
+    border-radius: 6px; /* Slightly smaller radius */
+    border: 2px solid #075929;
+    font-size: 0.9rem; /* Smaller text inside the input */
+    outline: none;
+}
+
+/* ===========================================
+    BUTTON SIZE REDUCTION
+=========================================== */
+.contact-btn  {
+    width: 50%;
+    align-items: center;
+    margin-top: 12px; 
+    margin-left: 170px;/* Reduced top margin on button */
+    padding: 10px 16px; /* Reduced button padding for a smaller height */
+    background-color: #075929 !important;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+/* ===========================================
+    LOGIN CARD (Specific Adjustments)
+=========================================== */
+.login-btn,.signin-btn{
+    margin-top: 10px;
+    background-color: #075929 !important;
+    color: #fff;
+    border-radius: 6px; /* Slightly smaller radius */
+    font-size: 1rem; /* Slightly smaller font size */
+    padding: 10px 16px; /* Reduced padding */
+    cursor: pointer;
+}
+.login-section,.auth-container {
+    /* If you want the card to be even smaller, you can override max-width here: */
+    max-width: 400px; 
+}
+.login-card,.signup-card {
+    padding: 40px; /* Reduced padding for a more compact card */
+}
+.login-form,.signup-form{
+  padding-bottom: 10px;
+  gap: 8px; /* Slightly reduced gap between fields */
+}
+.login-title,.form-title{ padding:5px 5px 10px 5px;
+    font-size: 1.5rem; /* Smaller title size */
+    margin-bottom: 12px;
+    margin-top: 5px; /* Reduced space below title */
+}
+.login-subtext,.form-subtitle {
+    font-size: 0.9rem; /* Smaller subtitle text */
+    margin-bottom: 20px; /* Reduced space below subtitle */
+}
+.back {
+    margin-top: 10px;
+    background-color: #b20000 !important;
+    color: #fff;
+    border-radius: 6px; /* Slightly smaller radius */
+    font-size: 1rem; /* Slightly smaller font size */
+    padding: 10px 16px; /* Reduced padding */
+    cursor: pointer;
+}
+footer {
+  background: #141f06;
+  padding: 40px 20px;
+  text-align: center;
+  color: #d1d5db;
+  margin-top: 80px;
+}
+
+.footer-content {
+  display: flex;
+  justify-content: center;
+  gap: 50px;
+  margin-bottom: 20px;
+}
+
+.footer-link {
+  color: var(--accent);
+  text-decoration: none;
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
+.footer-link:hover {
+  color: #fff;
+}
+
+.copy {
+  opacity: 0.6;
+  margin-top: 10px;
+}
+
+
+
+/* ===========================================
+   RESPONSIVE (No hamburger as requested)
+=========================================== */
+
+
+@media (max-width: 768px) {
+  .nav-list {
+    gap: 25px;
+  }
+  .hero {
+    text-align: center;
+    padding: 120px 20px;
+  }
+  .hero p {
+    margin: auto;
+  }
+
+  #paasay-img {
+    width: 340px;
+  }
+}
+
+@media (max-width: 500px) {
+  .nav-list {
+    gap: 18px;
+    font-size: 16px;
+  }
+
+  #paasay-img {
+    width: 260px;
+  }
+
+  .footer-content {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+}
+
+/* ===========================================
+   CONTACT PAGE
+=========================================== /*/
+
+.contact-section {
+  max-width: 800px;
+  margin: 130px auto 60px auto;
+  padding: 30px;
+  background: #ffffff;
+  border-radius: 18px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+  text-align: center;
+  color: #075929;
+}
+
+.contact-title {
+  font-size: 2.5rem;
+  font-weight: 800;
+  margin-bottom: 10px;
+  color: #075929;
+}
+
+.contact-subtitle {
+  color: #4b5563;
+  font-size: 1.1rem;
+  margin-bottom: 30px;
+section {
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+section label {
+  font-weight: 700;
+  color: #075929;
+section inpusection textarea {
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 2px solid #075929;
+  font-size: 1rem;
+  outline: none;
+section input:focusection textarea:focus {
+  border-color: #0ea5a4;
+}
+
+.contact-btn {
+  width: 100%;
+  margin-top: 12px;
+  padding: 12px 26px;
+  background-color: #075929 !important;
+  color: #fff;
+  border-radius: 10px;
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+
+
+/* ===========================================
+   LOGIN PAGE
+=========================================== */
+
+.login-section {
+  margin-top: 140px;
+  display: flex;
+  justify-content: center;
+  padding: 40px 20px;
+  width:400px;
+}
+
+.login-card {
+  width: 400px;
+  background: #ffffff;
+  padding: 35px;
+  border-radius: 18px;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+  text-align: center;
+  color: #075929;
+}
+
+.login-title {
+  font-size: 2.2rem;
+  font-weight: 800;
+  margin-bottom: 8px;
+}
+
+.login-subtext {
+  font-size: 1rem;
+  color: #4b5563;
+  margin-bottom: 30px;
+}
+
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  text-align: left;
+}
+
+.login-form label {
+  font-weight: 700;
+  color: #075929;
+}
+
+.login-form input {
+  padding: 12px 14px;
+  border: 2px solid #075929;
+  border-radius: 10px;
+  font-size: 1rem;
+}
+
+.login-form input:focus {
+  border-color: #0ea5a4;
+}
+
+.login-btn {
+  margin-top: 10px;
+  background-color: #075929 !important;
+  color: #fff;
+  border-radius: 10px;
+  font-size: 1.1rem;
+  padding: 12px 26px;
+  cursor: pointer;
+}
+
+.signup-link {
+  color: #0ea5a4;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.signup-link:hover {
+  text-decoration: underline;
+}
+.list-section {
+  padding: 150px 40px 60px;
+  text-align: center;
+}
+
+.list-title {
+  font-size: 2.6rem;
+  font-weight: 800;
+  color: #075929;
+  margin-bottom: 40px;
+}
+
+.list-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 25px;
+  max-width: 1000px;
+  margin: auto;
+}
+
+.place-card {
+  background: #ffffff;
+  padding: 25px;
+  border-radius: 15px;
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: #075929;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.12);
+  transition: transform 0.25s ease;
+}
+
+.place-card:hover {
+  transform: translateY(-6px);
+}
+}}}}
